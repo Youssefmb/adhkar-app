@@ -4,10 +4,6 @@ import adhkarData from "../../public/adhkar.json";
 export default function Categories() {
     // Calculate total adhkar and benefits
     const totalAdhkar = adhkarData.reduce((acc, cat) => acc + cat.array.length, 0);
-    const totalBenefits = adhkarData.reduce((acc, cat) => 
-        acc + cat.array.filter((item: any) => item.bless).length, 0
-    );
-
     // Category icons mapping
     const categoryIcons: { [key: string]: string } = {
         "أذكار الصباح": "🌅",
@@ -149,7 +145,7 @@ export default function Categories() {
 
                 {/* Categories Grid */}
                 <div className="row g-4">
-                    {adhkarData.map((cat, index) => {
+                    {adhkarData.map((cat) => {
                         const icon = categoryIcons[cat.category] || "📖";
                         const categoryCount = cat.array.length;
                         const benefitsCount = cat.array.filter((item: any) => item.bless).length;
