@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import DhikrCard from "../components/DhikrCard";
-import eveningDhekr from "../data/adhkar_massa.json";
+import eveningDhekr from "../../public/adhkar_massa.json";
 
 export default function Evening() {
     return (

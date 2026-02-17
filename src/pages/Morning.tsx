@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import DhikrCard from "../components/DhikrCard";
-import morningAdhkar from "../data/adhkar_sabah.json";
+import morningAdhkar from "../../public/adhkar_sabah.json";
 
 export default function Morning() {
   return (

@@ -3,6 +3,8 @@ import Home from "./pages/Home";
 import Morning from "./pages/Morning";
 import Evening from "./pages/Evening";
 import Prayer from "./pages/Prayer";
+import Adhkar from "./pages/Adhkar";
+import AdhkarDetails from "./pages/AdhkarDetails";
 
 function App() {
   return (
@@ -12,6 +14,9 @@ function App() {
         <Route path="/morning" element={<Morning />} />
         <Route path="/evening" element={<Evening />} />
         <Route path="/prayer" element={<Prayer />} />
+        <Route path="/adhkar" element={<Adhkar />} />
+        <Route path="/adhkar/:id" element={<AdhkarDetails />} />
+
       </Routes>
     </BrowserRouter>
   );

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import DhikrCard from "../components/DhikrCard";
-import afterPrayerAdhkar from "../data/adhkar_salat.json";
+import afterPrayerAdhkar from "../../public/adhkar_salat.json";
 
 export default function AfterPrayer() {
     return (

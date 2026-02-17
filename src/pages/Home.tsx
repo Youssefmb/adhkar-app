@@ -134,6 +134,42 @@ export default function Home() {
                                     </div>
                                 </div>
                             </Link>
+
+                            {/* New Button for All Adhkars */}
+                            <Link to="/adhkar"
+                                className="text-decoration-none"
+                                style={{ transition: "transform 0.2s" }}
+                                onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.02)"}
+                                onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}>
+                                <div className="p-4 rounded-4"
+                                    style={{
+                                        background: "linear-gradient(135deg, #e8e0d0 0%, #fff 100%)",
+                                        border: "2px dashed #b4865b",
+                                        boxShadow: "0 4px 12px rgba(180, 134, 91, 0.1)"
+                                    }}>
+                                    <div className="d-flex align-items-center justify-content-between">
+                                        <span className="display-6" style={{ fontSize: "2rem" }}>📖</span>
+                                        <span className="fs-3 fw-bold" style={{ color: "#8b6b4d" }}>
+                                            جميع الأذكار
+                                        </span>
+                                        <span className="text-muted">←</span>
+                                    </div>
+                                </div>
+                            </Link>
+                        </div>
+
+                        {/* Stats Badge */}
+                        <div className="mt-4">
+                            <span className="badge rounded-pill px-4 py-2"
+                                  style={{
+                                      background: "rgba(180, 134, 91, 0.1)",
+                                      color: "#8b6b4d",
+                                      border: "1px solid rgba(180, 134, 91, 0.3)",
+                                      fontSize: "0.95rem"
+                                  }}>
+                                <i className="bi bi-grid-3x3-gap-fill me-2"></i>
+                                14+ تصنيف • 100+ ذكر
+                            </span>
                         </div>
 
                         {/* Footer Decoration */}
