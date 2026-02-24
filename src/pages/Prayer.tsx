@@ -1,8 +1,34 @@
 import { Link } from "react-router-dom";
 import DhikrCard from "../components/DhikrCard";
 import afterPrayerAdhkar from "../../public/adhkar_salat.json";
+import { useEffect, useState } from "react";
 
 export default function AfterPrayer() {
+    const [showBackToTop, setShowBackToTop] = useState(false);
+
+    useEffect(() => {
+        // Scroll to top when category changes
+        window.scrollTo(0, 0);
+    }, []);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            // Show button when user scrolls more than 150px
+            setShowBackToTop(window.scrollY > 150);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        
+        // Cleanup
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const scrollToTop = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    };
     return (
         <div className="min-vh-100 position-relative overflow-hidden"
              style={{
@@ -15,14 +41,6 @@ export default function AfterPrayer() {
                      backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 80 L40 40 L60 40 L80 80' stroke='%23d4a373' fill='none' stroke-width='2' opacity='0.1'/%3E%3Ccircle cx='50' cy='30' r='10' stroke='%23d4a373' fill='none' stroke-width='2' opacity='0.1'/%3E%3Crect x='30' y='60' width='40' height='20' stroke='%23d4a373' fill='none' stroke-width='2' opacity='0.1'/%3E%3C/svg%3E")`,
                      backgroundSize: "150px 150px",
                      opacity: 0.3
-                 }}>
-            </div>
-
-            {/* Prayer Rug Pattern Overlay */}
-            <div className="position-absolute w-100 h-100"
-                 style={{
-                     backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(212, 163, 115, 0.1) 20px, rgba(212, 163, 115, 0.1) 40px)`,
-                     opacity: 0.2
                  }}>
             </div>
 
@@ -49,6 +67,39 @@ export default function AfterPrayer() {
                     </div>
                 ))}
             </div>
+
+             {/* Back to Top Button */}
+             {showBackToTop && (
+                <button
+                    onClick={scrollToTop}
+                    className="btn position-fixed rounded-circle shadow-lg d-flex align-items-center justify-content-center"
+                    style={{
+                        bottom: "30px",
+                        right: "30px",
+                        width: "50px",
+                        height: "50px",
+                        background: 'white',
+                        color: "Black",
+                        border: "none",
+                        cursor: "pointer",
+                        zIndex: 1000,
+                        animation: "fadeInUp 0.3s ease-out",
+                        transition: "transform 0.3s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = "scale(1.1)";
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "scale(1)";
+                    }}
+                    aria-label="العودة إلى الأعلى"
+                >
+                    <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/>
+                    </svg>
+                 </button>
+            )}
+
 
             {/* Decorative Lanterns */}
             <div className="position-absolute top-0 end-0 p-5">
@@ -96,6 +147,8 @@ export default function AfterPrayer() {
                 </div>
             </div>
 
+
+
             {/* Content Container */}
             <div className="container position-relative py-5" style={{ maxWidth: "800px" }}>
                 {/* Header Card */}
@@ -129,7 +182,7 @@ export default function AfterPrayer() {
                         {/* Navigation and Title */}
                         <div className="d-flex align-items-center justify-content-center gap-3 px-4">
                             <Link to="/" 
-                                  className="btn btn-sm rounded-pill position-absolute start-0 ms-4 d-flex align-items-center gap-2"
+                                  className="btn btn-sm rounded-pill position-absolute end-0 mx-4 d-flex align-items-center gap-2"
                                   style={{
                                       background: "rgba(212, 163, 115, 0.15)",
                                       color: "#d4a373",
@@ -209,30 +262,6 @@ export default function AfterPrayer() {
                     ))}
                 </div>
 
-                {/* Quick Stats with Prayer Beads Design */}
-                <div className="text-center mt-5">
-                    <div className="d-inline-flex gap-4 p-3 rounded-pill"
-                         style={{
-                             background: "rgba(44, 24, 16, 0.7)",
-                             backdropFilter: "blur(5px)",
-                             border: "2px solid rgba(212, 163, 115, 0.2)",
-                             boxShadow: "0 0 20px rgba(212, 163, 115, 0.1)"
-                         }}>
-                        <div>
-                            <span className="fw-bold" style={{ color: "#d4a373" }}>
-                                {afterPrayerAdhkar.content.reduce((acc, curr) => acc + curr.repeat, 0)}
-                            </span>
-                            <span className="text-white-50 me-2">إجمالي التسبيحات</span>
-                        </div>
-                        <div className="vr" style={{ background: "rgba(212, 163, 115, 0.2)" }} />
-                        <div>
-                            <span className="fw-bold" style={{ color: "#d4a373" }}>
-                                {33 * 3}
-                            </span>
-                            <span className="text-white-50 me-2">تسبيحات السنة</span>
-                        </div>
-                    </div>
-                </div>
 
                 {/* Prayer Dua Footer */}
                 <div className="text-center mt-4">
@@ -250,7 +279,7 @@ export default function AfterPrayer() {
 
                 {/* Tasbih Counter Reminder */}
                 <div className="d-flex justify-content-center gap-3 mt-4">
-                    {['سبحان الله', 'الحمد لله', 'الله أكبر'].map((text, i) => (
+                    {['الله أكبر', 'الحمد لله', 'سبحان الله'].map((text, i) => (
                         <div key={i}
                              className="text-center px-3 py-2 rounded-3"
                              style={{

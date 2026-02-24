@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import adhkarData from "../../public/adhkar.json";
+import { useEffect, useState } from "react";
 
 export default function Categories() {
     // Calculate total adhkar and benefits
@@ -20,6 +21,31 @@ export default function Categories() {
         "أذكار الريح": "🌪️",
         "أذكار الفزع": "🤲",
         "أذكار الكرب": "💭"
+    };
+    const [showBackToTop, setShowBackToTop] = useState(false);
+
+    useEffect(() => {
+        // Scroll to top when category changes
+        window.scrollTo(0, 0);
+    }, []);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            // Show button when user scrolls more than 150px
+            setShowBackToTop(window.scrollY > 150);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        
+        // Cleanup
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const scrollToTop = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     };
 
     return (
@@ -75,6 +101,39 @@ export default function Categories() {
                 ))}
             </div>
 
+               {/* Back to Top Button */}
+               {showBackToTop && (
+                <button
+                    onClick={scrollToTop}
+                    className="btn position-fixed rounded-circle shadow-lg d-flex align-items-center justify-content-center"
+                    style={{
+                        bottom: "30px",
+                        right: "30px",
+                        width: "50px",
+                        height: "50px",
+                        background: 'white',
+                        color: "Black",
+                        border: "none",
+                        cursor: "pointer",
+                        zIndex: 1000,
+                        animation: "fadeInUp 0.3s ease-out",
+                        transition: "transform 0.3s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = "scale(1.1)";
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "scale(1)";
+                    }}
+                    aria-label="العودة إلى الأعلى"
+                >
+                    <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/>
+                    </svg>
+                 </button>
+            )}
+
+
             {/* Main Content */}
             <div className="container position-relative py-5" style={{ maxWidth: "1200px" }}>
                 {/* Header Card */}
@@ -104,8 +163,18 @@ export default function Categories() {
                                 <rect x="0" y="0" width="100%" height="40" fill="url(#categories-pattern)" />
                             </svg>
                         </div>
-
                         <div className="position-relative">
+                        <Link to="/" 
+                                  className="btn btn-sm rounded-pill position-absolute end-0 mx-4 d-flex align-items-center gap-2"
+                                  style={{
+                                      background: "rgba(212, 163, 115, 0.15)",
+                                      color: "#d4a373",
+                                      border: "1px solid rgba(212, 163, 115, 0.3)",
+                                      backdropFilter: "blur(5px)"
+                                  }}>
+                                <span className="me-1">←</span>
+                                الرئيسية
+                            </Link>
                             <h1 className="display-3 fw-bold mb-3" 
                                 style={{
                                     color: "#e6d5a8",
@@ -130,7 +199,7 @@ export default function Categories() {
                             </div>
 
                             <p className="lead" style={{ color: "rgba(230, 213, 168, 0.8)" }}>
-                                "الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ"
+                                "(191)الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ "
                             </p>
                         </div>
 

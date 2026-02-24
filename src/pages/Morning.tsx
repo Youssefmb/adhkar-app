@@ -1,8 +1,35 @@
 import { Link } from "react-router-dom";
 import DhikrCard from "../components/DhikrCard";
 import morningAdhkar from "../../public/adhkar_sabah.json";
+import { useEffect, useState } from "react";
 
 export default function Morning() {
+
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+      // Scroll to top when category changes
+      window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+      const handleScroll = () => {
+          // Show button when user scrolls more than 150px
+          setShowBackToTop(window.scrollY > 150);
+      };
+
+      window.addEventListener('scroll', handleScroll);
+      
+      // Cleanup
+      return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+      window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+      });
+  };
   return (
     <div className="min-vh-100 position-relative overflow-hidden"
          style={{
@@ -37,13 +64,46 @@ export default function Morning() {
         ))}
       </div>
 
+       {/* Back to Top Button */}
+       {showBackToTop && (
+                <button
+                    onClick={scrollToTop}
+                    className="btn position-fixed rounded-circle shadow-lg d-flex align-items-center justify-content-center"
+                    style={{
+                        bottom: "30px",
+                        right: "30px",
+                        width: "50px",
+                        height: "50px",
+                        background: 'white',
+                        color: "Black",
+                        border: "none",
+                        cursor: "pointer",
+                        zIndex: 1000,
+                        animation: "fadeInUp 0.3s ease-out",
+                        transition: "transform 0.3s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = "scale(1.1)";
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "scale(1)";
+                    }}
+                    aria-label="العودة إلى الأعلى"
+                >
+                    <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/>
+                    </svg>
+                 </button>
+            )}
+
+
       {/* Animated Sun */}
       <div className="position-absolute top-0 end-0 p-5">
         <div style={{
           fontSize: "5rem",
           opacity: 0.15,
           animation: "float 6s ease-in-out infinite",
-          transform: "rotate(15deg)"
+          transform: "rotate(15deg)",
         }}>
           ☀️
         </div>
@@ -62,20 +122,9 @@ export default function Morning() {
           
           {/* Decorative Header */}
           <div className="position-relative py-4 text-center">
-            <div className="position-absolute top-0 start-0 w-100">
-              <svg height="20" width="100%" className="position-absolute top-0">
-                <defs>
-                  <pattern id="morning-pattern" x="0" y="0" width="40" height="20" patternUnits="userSpaceOnUse">
-                    <circle cx="10" cy="10" r="3" fill="#ffb347" opacity="0.3"/>
-                    <circle cx="30" cy="10" r="3" fill="#ffb347" opacity="0.3"/>
-                  </pattern>
-                </defs>
-                <rect x="0" y="0" width="100%" height="20" fill="url(#morning-pattern)" />
-              </svg>
-            </div>
 
             <div className="d-flex align-items-center justify-content-center gap-3">
-              <Link to="/" className="btn btn-sm rounded-pill position-absolute start-0 ms-4"
+              <Link to="/" className="btn btn-sm rounded-pill position-absolute end-0 mx-3"
                     style={{
                       background: "rgba(255, 180, 70, 0.2)",
                       color: "#b17e55",
@@ -123,29 +172,6 @@ export default function Morning() {
           ))}
         </div>
 
-        {/* Quick Stats */}
-        <div className="text-center mt-5">
-          <div className="d-inline-flex gap-4 p-3 rounded-pill"
-               style={{
-                 background: "rgba(255, 255, 255, 0.7)",
-                 backdropFilter: "blur(5px)",
-                 border: "1px solid rgba(255, 180, 70, 0.2)"
-               }}>
-            <div>
-              <span className="fw-bold" style={{ color: "#b17e55" }}>
-                {morningAdhkar.content.reduce((acc, curr) => acc + curr.repeat, 0)}
-              </span>
-              <span className="text-muted me-2">إجمالي التسبيحات</span>
-            </div>
-            <div className="vr" />
-            <div>
-              <span className="fw-bold" style={{ color: "#b17e55" }}>
-                {morningAdhkar.content.filter(d => d.bless).length}
-              </span>
-              <span className="text-muted me-2">أذكار مع الفضل</span>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Add animations */}

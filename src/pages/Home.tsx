@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 export default function Home() {
+
     return (
         <div className="min-vh-100 d-flex align-items-center justify-content-center position-relative overflow-hidden"
             style={{
@@ -12,15 +13,8 @@ export default function Home() {
                 style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L55 30L30 55L5 30L30 5Z' stroke='%23ffffff' fill='none' stroke-width='0.5'/%3E%3Cpath d='M30 15L45 30L30 45L15 30L30 15Z' stroke='%23ffffff' fill='none' stroke-width='0.5'/%3E%3C/svg%3E")`,
                     backgroundSize: "60px 60px",
-                    opacity: 0.1
+                    opacity: 0.3
                 }}>
-            </div>
-
-            {/* Decorative Crescent and Star */}
-            <div className="position-absolute top-0 start-0 p-5">
-                <div style={{ fontSize: "4rem", opacity: 0.2, color: "#fbbf24" }}>
-                    ☪️
-                </div>
             </div>
 
             <div className="container position-relative" style={{ maxWidth: "400px" }}>
@@ -65,9 +59,6 @@ export default function Home() {
                                 <span style={{ color: "#b4865b", fontSize: "1.2rem" }}>﷽</span>
                                 <div style={{ width: "50px", height: "2px", background: "linear-gradient(90deg, #b4865b, transparent)" }} />
                             </div>
-                            <p className="text-muted mt-3" style={{ fontSize: "1.1rem" }}>
-                                أذكار الصباح والمساء
-                            </p>
                         </div>
 
                         {/* Menu Items */}
@@ -134,8 +125,6 @@ export default function Home() {
                                     </div>
                                 </div>
                             </Link>
-
-                            {/* New Button for All Adhkars */}
                             <Link to="/adhkar"
                                 className="text-decoration-none"
                                 style={{ transition: "transform 0.2s" }}
@@ -157,48 +146,7 @@ export default function Home() {
                                 </div>
                             </Link>
                         </div>
-
-                        {/* Stats Badge */}
-                        <div className="mt-4">
-                            <span className="badge rounded-pill px-4 py-2"
-                                  style={{
-                                      background: "rgba(180, 134, 91, 0.1)",
-                                      color: "#8b6b4d",
-                                      border: "1px solid rgba(180, 134, 91, 0.3)",
-                                      fontSize: "0.95rem"
-                                  }}>
-                                <i className="bi bi-grid-3x3-gap-fill me-2"></i>
-                                14+ تصنيف • 100+ ذكر
-                            </span>
-                        </div>
-
-                        {/* Footer Decoration */}
-                        <div className="mt-5">
-                            <div className="d-flex justify-content-center gap-3">
-                                {[...Array(3)].map((_, i) => (
-                                    <div key={i}
-                                        className="rounded-pill"
-                                        style={{
-                                            width: "30px",
-                                            height: "3px",
-                                            background: i === 1 ? "#b4865b" : "#e0d5c0"
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                            <p className="text-muted small mt-3">
-                                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-                            </p>
-                        </div>
                     </div>
-                </div>
-            </div>
-
-            {/* Decorative Corner Elements */}
-            <div className="position-absolute bottom-0 end-0 p-5"
-                style={{ transform: "rotate(180deg)" }}>
-                <div style={{ fontSize: "3rem", opacity: 0.2, color: "#fbbf24" }}>
-                    ☪️
                 </div>
             </div>
         </div>
