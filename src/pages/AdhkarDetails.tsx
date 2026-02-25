@@ -1,11 +1,10 @@
 import { useParams, Link } from "react-router-dom";
 import adhkarData from "../../public/adhkar.json";
 import DhikrCard from "../components/DhikrCard";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function CategoryDetails() {
     const { id } = useParams();
-    const [showBackToTop, setShowBackToTop] = useState(false);
     
     const category = adhkarData.find((cat) => cat.id === Number(id));
     
@@ -13,25 +12,6 @@ export default function CategoryDetails() {
         // Scroll to top when category changes
         window.scrollTo(0, 0);
     }, [id]);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            // Show button when user scrolls more than 150px
-            setShowBackToTop(window.scrollY > 150);
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        
-        // Cleanup
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    };
 
     if (!category) {
         return (
@@ -278,39 +258,6 @@ export default function CategoryDetails() {
                 />
             ))}
 
-            {/* Back to Top Button */}
-            {showBackToTop && (
-                <button
-                    onClick={scrollToTop}
-                    className="btn position-fixed rounded-circle shadow-lg d-flex align-items-center justify-content-center"
-                    style={{
-                        bottom: "30px",
-                        right: "30px",
-                        width: "50px",
-                        height: "50px",
-                        background: `linear-gradient(135deg, ${theme.primaryColor}, ${theme.secondaryColor})`,
-                        color: "white",
-                        border: "none",
-                        cursor: "pointer",
-                        zIndex: 1000,
-                        animation: "fadeInUp 0.3s ease-out",
-                        transition: "transform 0.3s ease",
-                        boxShadow: `0 4px 15px ${theme.primaryColor}80`
-                    }}
-                    onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = "scale(1.1)";
-                    }}
-                    onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = "scale(1)";
-                    }}
-                    aria-label="العودة إلى الأعلى"
-                >
-                    <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
-                        <path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/>
-                    </svg>
-                 </button>
-            )}
-
             {/* Main Content */}
             <div className="container position-relative py-5" style={{ maxWidth: "800px" }}>
                 {/* Navigation Header */}
@@ -475,17 +422,6 @@ export default function CategoryDetails() {
                 @keyframes pulseIcon {
                     0%, 100% { transform: scale(1); box-shadow: 0 0 20px ${theme.primaryColor}40; }
                     50% { transform: scale(1.05); box-shadow: 0 0 40px ${theme.primaryColor}60; }
-                }
-
-                @keyframes fadeInUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(20px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
                 }
 
                 .dhikr-card-wrapper {
